@@ -1,3 +1,15 @@
 __pycache__/
 *.py[cod]
 .vscode/
+.venv/
+.pytest_cache/
+*.egg-info/
+go2-inspection-server/data/
+go2-localization/output/
+go2-localization/captures/
+third-party/
+build/
+install/
+log/
+.env
+*.pid

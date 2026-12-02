@@ -8,6 +8,7 @@ endif()
 # find dependencies
 find_package(ament_cmake REQUIRED)
 find_package(rclcpp REQUIRED)
+find_package(rcl_interfaces REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(unitree_api REQUIRED)
 
@@ -19,6 +20,7 @@ target_compile_features(twist_bridge PUBLIC c_std_99 cxx_std_17)  # Require C99 
 ament_target_dependencies(
   twist_bridge
   "rclcpp"
+  "rcl_interfaces"
   "geometry_msgs"
   "unitree_api"
 )

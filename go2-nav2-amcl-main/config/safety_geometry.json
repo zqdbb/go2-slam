@@ -1,0 +1,12 @@
+{
+  "status": "unverified_do_not_enable_motion",
+  "measurement_note": "Need base_link-relative all-leg envelope, gait allowance and measured stopping clearance. URDF trunk box is insufficient.",
+  "front_m": null,
+  "rear_m": null,
+  "left_m": null,
+  "right_m": null,
+  "gait_margin_m": null,
+  "stop_clearance_m": null,
+  "measured_braking_distance_m": null,
+  "raw_sensor_latency_verified": false
+}

@@ -1,0 +1,34 @@
+name: Portable PC tools
+on:
+  push:
+    branches: [real]
+  pull_request:
+    branches: [real]
+permissions:
+  contents: read
+jobs:
+  offline:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts
+            maps
+            go2-inspection-server
+            go2-localization
+            go2-nav2-amcl-main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -e "./go2-inspection-server[dev]" -r go2-localization/requirements.txt
+      - run: python scripts/check_checkout.py
+      - run: python -m pytest go2-inspection-server/tests -q
+      - run: python -m unittest discover -s go2-localization -p "test_*.py"
+      - run: python -m unittest discover -s go2-nav2-amcl-main/tools -p "test_scan_guard.py"
+      - run: python -m unittest discover -s go2-nav2-amcl-main/tools -p "test_safety_geometry.py"
+      - run: python scripts/smoke_test.py

@@ -1,5 +1,24 @@
 # Unitree Go2 自主导航与巡检实验平台
 
+## 在另一台电脑运行巡检工具（real 分支）
+
+任务 API、巡检执行器源码、离线定位工具和清理地图现已归入本仓库。
+电脑端使用 Python 3.11/3.12，不要求安装 ROS 或固定 D 盘路径。
+
+```bash
+git clone --branch real --single-branch https://github.com/zqdbb/go2-slam.git
+cd go2-slam
+python scripts/bootstrap.py
+python scripts/run_api.py
+```
+
+打开 <http://127.0.0.1:8000/docs>。Linux 可用 `python3`。
+完整安装、测试、模型下载、狗端依赖与缺文件处理见
+[跨电脑运行说明](docs/PORTABLE_SETUP.md)。不要复制旧电脑的 `.venv`。
+
+当前测试入口不连接机器狗。巡检执行器与速度桥默认不启用运动，安全几何仍待实测验收。
+下面的历史导航/仿真介绍不代表实机自主巡检已验收完成。
+
 本仓库是面向 **Unitree Go2 EDU** 的 ROS 2 导航、局部规划、仿真与真机实验工作区，当前主要用于室内建图、自主导航、门禁/电梯任务和后续自主巡检研究。
 
 > 项目包含多个开源工程的二次开发与集成。原始算法、模型和工程的著作权归各上游作者所有，使用和分发时请同时遵守各子目录中的许可证与署名要求。
@@ -33,6 +52,11 @@
 | 目录 | 用途 |
 | --- | --- |
 | `go2-nav2-amcl-main/` | Go2 真机驱动、点云处理、SLAM、AMCL 和 Nav2 导航主线 |
+| `go2-inspection-server/` | 电脑端任务 API、状态、图片和数据库 |
+| `go2-localization/` | 离线定位、扫描诊断和模型工具 |
+| `maps/inspection/` | 手工清理后的巡检地图与米制配置 |
+| `scripts/` | 跨平台安装、运行和独立测试入口 |
+| `go2-robot-patches/` | 历史补丁，当前源码已整合进主工程 |
 | `RCI_quadruped_robot_navigation-main/` | Gazebo 四足机器人仿真、Nav2、门、电梯与行为树 |
 | `SCAN-Planner-Ros2/` | SCAN-Planner 的 ROS 2 Humble 移植与测试工程 |
 | `SCAN-Planner/` | 上游 ROS 1 SCAN-Planner 参考实现 |

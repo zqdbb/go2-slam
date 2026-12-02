@@ -9,15 +9,15 @@ services:
     ipc: host
     privileged: true
     environment:
-      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID}
+      ROS_DOMAIN_ID: ${ROS_DOMAIN_ID:-0}
       RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
-      DISPLAY: ${DISPLAY}
+      DISPLAY: ${DISPLAY:-}
     volumes:
-      - /home/unitree/unitree_ros2/cyclonedds_ws/src:/opt/unitree_src:ro
+      - ${GO2_UNITREE_SOURCE:-/home/unitree/unitree_ros2/cyclonedds_ws/src}:/opt/unitree_src:ro
       - unitree_build:/opt/unitree_ws/install
       - go2_build:/opt/go2_ws/install
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
-      - ${HOME}/go2_maps:/root/go2_maps
+      - ${GO2_MAP_DIR:-../maps/inspection}:/root/go2_maps:ro
     stdin_open: true
     tty: true
 

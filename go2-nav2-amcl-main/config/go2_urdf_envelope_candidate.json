@@ -1,0 +1,28 @@
+{
+  "status": "model_derived_candidate_only_not_commissioned",
+  "source_repository": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "15ebe53f4cd77e7d745ae83b9d7ff90e685e8998",
+  "source_model": "robots/go2_description/urdf/go2_description.urdf",
+  "source_root": "base",
+  "navigation_root": "base_link",
+  "root_alignment_evidence": "12 named movable joint origins, axes and limits match the existing project model; existing sensor transforms must be preserved.",
+  "current_standing_model_bounds_m": {
+    "x_min": -0.3451503474031717,
+    "x_max": 0.34,
+    "y_min": -0.16729526989685592,
+    "y_max": 0.1659574838593434
+  },
+  "static_rectangle_outward_rounded_cm": [[0.34, 0.17], [0.34, -0.17], [-0.35, -0.17], [-0.35, 0.17]],
+  "all_angle_model_bound_m": {
+    "x_min": -0.7548490335582322,
+    "x_max": 0.7548490335582322,
+    "y_min": -0.6079490335582322,
+    "y_max": 0.6079490335582322
+  },
+  "not_a_navigation_ready_footprint": true,
+  "reason": "Standing polygon excludes gait swing, EDU payload and braking clearance. All-angle bound is conservative and may be impractical in corridors. Neither has hardware acceptance.",
+  "live_robot_config_modified": false,
+  "joint_feedback_source": "D:/codex/go2-localization/geometry-20261026T091649Z/probe_joint_geometry.py.json",
+  "audit": "D:/codex/go2-localization/official-go2-model-audit/model-envelope.json",
+  "motion_enabled": false
+}

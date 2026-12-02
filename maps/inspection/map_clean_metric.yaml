@@ -1,0 +1,10 @@
+# User-cleaned pixels are unchanged. Their 936x853 canvas is a scaled
+# version of the original 1220x1112 canvas at 0.05 m/pixel.
+# Resolution restores physical scale while retaining the original map origin.
+image: map_clean.pgm
+mode: trinary
+resolution: 0.06517582722508192
+origin: [-25.5, -24.1, 0.0]
+negate: 0
+occupied_thresh: 0.65
+free_thresh: 0.25

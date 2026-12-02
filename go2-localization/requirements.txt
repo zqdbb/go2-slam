@@ -1,0 +1,6 @@
+paramiko>=3,<6
+numpy>=1.26,<3
+scipy>=1.11,<2
+pillow>=10,<14
+pyyaml>=6,<7
+pycollada>=0.9,<1
