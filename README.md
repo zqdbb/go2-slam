@@ -92,7 +92,7 @@ export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
 
 ```bash
 cd go2-nav2-amcl-main
-colcon build --symlink-install
+colcon build
 source install/setup.bash
 ```
 

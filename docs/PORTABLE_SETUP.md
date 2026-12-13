@@ -103,6 +103,51 @@ GO2_INSPECTION_EXECUTION_ENABLED=false bash src/go2_inspection/scripts/start_ins
 巡检执行器、速度桥默认不启用运动，扫描监控默认不输出速度，安全外廓仍未实测验收。
 PC 测试通过不代表实机导航可安全运行。
 
+## 恢复容器安装卷
+
+适用于 Go2 的 ARM64 主机。若加载环境时找不到 `local_setup.bash` 或
+`build/go2_inspection/.../pythonpath_develop.sh`，先检查安装卷。旧的
+`colcon build --symlink-install` 会引用构建目录，容器重建后只挂载
+`install` 会丢失这些引用。单独复制缺失脚本或反复 source 无法恢复完整安装。
+
+建议另取一份源码，保留原目录、地图和本地修改。先记录旧导航容器的挂载和日志。
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse --branch real https://github.com/zqdbb/go2-slam.git ~/go2-repair
+cd ~/go2-repair
+git sparse-checkout set go2-nav2-amcl-main maps/inspection docs
+cd go2-nav2-amcl-main
+bash tools/check_nav_safe.sh
+```
+
+核对镜像 `go2-slam:humble-arm64` 和源码 `/home/unitree/unitree_ros2/cyclonedds_ws/src`。
+路径不同时设置 `GO2_IMAGE`、`GO2_UNITREE_SOURCE`，缺少镜像时先按上节构建镜像。
+下面的脚本用两个新卷普通编译，再用不含原构建目录的容器验证。两次运行均关闭网络，
+不启动节点，不更改原容器或原卷。编译期间会占用 CPU 和内存，在设备空闲时执行。
+
+```bash
+bash docker/rebuild_nav_install.sh
+```
+
+仅在出现 `Build verified` 后，复制末尾两行 `export` 到当前终端执行并保存。
+检查新旧导航参数和地图是否一致。如需使用原地图，设置 `GO2_MAP_DIR` 指向已核对的
+地图目录。确认无巡检任务、速度桥关闭、设备已静止，才可按顺序切换导航容器。
+每步失败即停止。以下示例假定旧容器名为 `go2-nav-safe`。
+
+```bash
+GO2_NAV_CONTAINER=go2-nav-safe bash docker/stop_nav_safe.sh
+bash docker/start_nav_safe.sh
+# 等待 Nav2 完成启动后再检查
+bash tools/check_nav_safe.sh
+sudo docker logs --tail 80 "$GO2_NAV_CONTAINER"
+```
+
+新容器不随 Docker 自动重启。每次重新打开终端，先恢复上述两行环境变量及自定义路径。
+该操作只切换导航容器，感知容器仍用原配置。安装检查通过后，若节点未全部 active
+或导航服务数不为 1，先查启动日志、地图挂载、ROS_DOMAIN_ID 和 DDS 发现。
+若只有 map 到 base_link 的变换缺失，再核对感知数据、里程计和 AMCL 初始位姿。
+不要以速度话题暂时静默作为实机可运动的依据。
+
 ## 常见缺文件
 
 | 报错 | 处理 |

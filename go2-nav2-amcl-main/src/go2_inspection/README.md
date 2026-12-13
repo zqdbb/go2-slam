@@ -10,9 +10,13 @@
 
 ```bash
 cd /opt/go2_ws
-colcon build --symlink-install --packages-select go2_inspection
+colcon build --packages-select go2_inspection
 source install/setup.bash
 ```
+
+上面只适用于干净的工作空间。容器仅持久化 install，禁止在此卷中使用
+`--symlink-install`。如果之前的卷已含失效链接，在宿主机工程目录运行
+`bash docker/rebuild_nav_install.sh`，见[恢复步骤](../../../docs/PORTABLE_SETUP.md#恢复容器安装卷)。
 
 ## 启动
 
@@ -23,7 +27,7 @@ ros2 launch go2_inspection inspection_executor.launch.py \
   api_url:=http://100.x.y.z:8000 \
   camera_mode:=sdk \
   sdk_interface:=enp2s0 \
-  execution_enabled:=true
+  execution_enabled:=false
 ```
 
 `execution_enabled` 默认为 `false`。默认模式只轮询 API、上报机器人就绪状态，

@@ -20,7 +20,8 @@ if [ ! -f install/setup.bash ]; then
   rosdep install --from-paths src --ignore-src -r -y --rosdistro humble || true
   # Keep install artifacts self-contained because /opt/go2_ws/build is not
   # persisted between containers.
-  colcon build
+  colcon build --base-paths src
 fi
+bash /opt/go2_ws/src/go2-nav2-amcl-main/docker/verify_install.sh
 source install/setup.bash
 exec "$@"
